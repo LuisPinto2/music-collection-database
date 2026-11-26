@@ -1,7 +1,7 @@
 <h1>Add New Album</h1>
 
 <div class="form-card">
-    <form action="actions/create_album.php" method="POST">
+    <form action="/actions/create_album.php" method="POST">
         <div class="form-group">
             <label for="title">Album Title</label>
             <input type="text" id="title" name="title" required placeholder="e.g. Dark Side of the Moon">
@@ -12,7 +12,7 @@
             <select id="isni" name="isni" required>
                 <option value="">-- Select an Artist --</option>
                 <?php foreach ($artists as $artist): ?>
-                    <option value="<?= htmlspecialchars($artist['isni']) ?>">
+                    <option value="<?= htmlspecialchars((string)$artist['isni']) ?>">
                         <?= htmlspecialchars($artist['name']) ?>
                     </option>
                 <?php endforeach; ?>
@@ -35,6 +35,9 @@
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Save Album</button>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Save Album</button>
+            <a href="/albums.php" class="btn btn-delete" style="padding: 10px 20px; font-size: 0.95rem;">Cancel</a>
+        </div>
     </form>
 </div>

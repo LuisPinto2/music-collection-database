@@ -3,10 +3,17 @@ require_once '../config/db.php';
 
 function generateUuidV4(): string
 {
-    $data = random_bytes(16);
-    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
-    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
-    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+    $block1 = bin2hex(random_bytes(4)); // 8 caracteres
+    $block2 = bin2hex(random_bytes(2)); // 4 caracteres
+    $block3 = '4' . substr(bin2hex(random_bytes(2)), 1); // '4' + 3 caracteres
+    
+    $variantChars = ['8', '9', 'a', 'b'];
+    $variant = $variantChars[random_int(0, 3)];
+    $block4 = $variant . substr(bin2hex(random_bytes(2)), 1); // variante + 3 caracteres
+    
+    $block5 = bin2hex(random_bytes(6)); // 12 caracteres
+
+    return "{$block1}-{$block2}-{$block3}-{$block4}-{$block5}";
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
