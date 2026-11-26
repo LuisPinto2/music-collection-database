@@ -31,7 +31,6 @@
                 <option value="Live">Live</option>
                 <option value="Compilation">Compilation</option>
                 <option value="EP">EP</option>
-                <option value="Single">Single</option>
             </select>
         </div>
 

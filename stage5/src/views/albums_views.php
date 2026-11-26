@@ -1,6 +1,6 @@
 <div class="page-header">
     <h1>Albums Catalog</h1>
-    <a href="/add_album.php" class="btn btn-create">+ CREATE</a>
+    <a href="/add_album.php" class="btn btn-create">+ ADD NEW ALBUM</a>
 </div>
 
 <form action="/albums.php" method="GET" class="filter-bar" id="filter-form">
