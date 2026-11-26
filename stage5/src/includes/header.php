@@ -1,8 +1,16 @@
 <?php
+/**
+ * Shared HTML document head and top navigation bar.
+ *
+ * Expected variables:
+ * @var string $pageTitle Optional title for the <title> tag (defaults to 'Music Collection').
+ */
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="pt">
 <head>

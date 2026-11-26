@@ -1,3 +1,23 @@
+<?php
+/**
+ * View template for the main albums catalog, filter bar, and results table.
+ *
+ * Responsibilities:
+ * - Renders the page header with a navigation link to create a new album (/add_album.php).
+ * - Displays the GET filter bar (title, artist, type, year) preserving current filter states.
+ * - Renders the albums data table, converts untrusted input into harmless text and per-row Edit/Delete actions.
+ * - Provides DOM hooks (#filter-form, #albums-tbody, #empty-state, #clear-filters) for client-side
+ *   AJAX live filtering.
+ *
+ * Expected variables (provided by albums.php):
+ * @var array          $albums       List of album rows (mbid, title, release_year, type, artist_name).
+ * @var string         $search       Current title search filter value.
+ * @var string         $artist       Current artist name filter value.
+ * @var string         $type         Current album type filter value.
+ * @var int|false|null $year         Validated release year filter, or null/false if unset.
+ * @var string[]       $allowedTypes Whitelist of valid album types for the dropdown selector.
+ */
+?>
 <div class="page-header">
     <h1>Albums Catalog</h1>
     <a href="/add_album.php" class="btn btn-create">+ ADD NEW ALBUM</a>
@@ -17,7 +37,7 @@
         <?php endforeach; ?>
     </select>
 
-    <input type="number" name="year" placeholder="Year" min="1900" max="<?= date('Y') + 1 ?>" value="<?= $year ? htmlspecialchars((string)$year) : '' ?>">
+    <input type="number" name="year" placeholder="Year" min="0" max="<?= date('Y') + 1 ?>" value="<?= $year ? htmlspecialchars((string)$year) : '' ?>">
 
     <button type="button" id="clear-filters" class="btn btn-delete" style="<?= ($search !== '' || $artist !== '' || $type !== '' || $year) ? '' : 'display: none;' ?>">
         Clear
