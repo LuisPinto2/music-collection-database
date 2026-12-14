@@ -33,7 +33,7 @@
             <label for="type">Album Type</label>
             <select id="type" name="type" required>
                 <?php
-                $types = ['Studio', 'Live', 'Compilation', 'EP', 'Single'];
+                $types = ['Studio', 'Live', 'Compilation', 'EP'];
                 foreach ($types as $t):
                 ?>
                     <option value="<?= $t ?>" <?= $album['type'] === $t ? 'selected' : '' ?>>

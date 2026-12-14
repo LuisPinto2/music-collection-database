@@ -50,8 +50,8 @@
             <tr>
                 <th>Title</th>
                 <th>Artist</th>
-                <th>Year</th>
                 <th>Type</th>
+                <th>Year</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -60,8 +60,8 @@
                 <tr>
                     <td><?= htmlspecialchars($album['title']) ?></td>
                     <td><?= htmlspecialchars($album['artist_name']) ?></td>
-                    <td><?= htmlspecialchars((string)$album['release_year']) ?></td>
-                    <td><span class="badge"><?= htmlspecialchars($album['type']) ?></span></td>
+                    <td><span class="badge"><?= htmlspecialchars($album['type']) ?></td>
+                    <td><?= htmlspecialchars((string)$album['release_year']) ?></span></td>
                     <td>
                         <a href="/edit_album.php?mbid=<?= urlencode($album['mbid']) ?>" class="btn btn-edit">Edit</a>
                         <form action="/actions/delete_album.php" method="POST" style="display: inline;" onsubmit="return confirm('Delete this album?');">

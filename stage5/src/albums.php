@@ -45,7 +45,7 @@ if ($artist !== '') {
     $params['artist_word']  = '% ' . $artist . '%';
 }
 
-$allowedTypes = ['Studio', 'Live', 'Compilation', 'EP', 'Single'];
+$allowedTypes = ['Studio', 'Live', 'Compilation', 'EP'];
 if ($type !== '' && in_array($type, $allowedTypes, true)) {
     $conditions[] = "LOWER(album.type) = LOWER(:type)";
     $params['type'] = $type;
