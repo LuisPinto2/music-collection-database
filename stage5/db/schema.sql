@@ -150,7 +150,7 @@ CREATE TABLE `release` (
         PRIMARY KEY (ean_13),
     --
     CONSTRAINT fk_release_physical_format
-        FOREIGN KEY (designation, mbid) REFERENCES physical_format(designation, mbid),
+        FOREIGN KEY (designation, mbid) REFERENCES physical_format(designation, mbid) ON DELETE CASCADE,
     --
     CONSTRAINT ck_release_ean_13_len
         CHECK (ean_13 >= 1000000000000 AND ean_13 <= 9999999999999)
