@@ -36,15 +36,29 @@ nav {
     display: flex;
     gap: 20px;
     margin-bottom: 32px;
-    padding-bottom: 14px;
+    padding-bottom: 0;
     border-bottom: 1px solid var(--border-color);
 }
 
 nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 10px 10px 0 0; /* Faz a curva só nos cantos de cima */
+    border: 1px solid var(--border-color);
+    border-bottom: none; /* Abre a parte de baixo */
+    background-color: var(
+        --bg-main
+    ); /* Mesma cor do fundo da página para cobrir a linha por baixo */
+    margin-bottom: -1px; /* Faz a aba assentar na linha contínua */
     text-decoration: none;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-weight: 600;
-    transition: color 0.15s ease;
+    cursor: pointer;
+    transition:
+        border-color 0.15s ease,
+        color 0.15s ease,
+        background-color 0.15s ease;
 }
 
 nav a:hover {
