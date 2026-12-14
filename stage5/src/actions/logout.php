@@ -12,5 +12,5 @@ session_start();
 $_SESSION = [];             // Empties all variables
 session_destroy();
 
-header('Location: ../index.php');
+header('Location: /index.php');
 exit;
